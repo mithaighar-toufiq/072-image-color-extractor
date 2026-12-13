@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#072 Image Color Extractor — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Color extractor logo"><circle cx="24" cy="24" r="15" fill="#e4572e" opacity=".85"/><circle cx="42" cy="24" r="15" fill="#f0a202" opacity=".8"/><circle cx="33" cy="42" r="15" fill="#2e86ab" opacity=".8"/></svg>
+<div><div class="kicker">#072 · Intermediate</div><h1>Image Color Extractor</h1><div>Pull the dominant palette out of any image — on-device, nothing uploaded.</div></div></header>
+<main>
+<section class="drop" id="drop">
+<p><strong>Drop an image here</strong> or choose a file. Processing happens on a canvas in your browser; the image never leaves this device.</p>
+<input type="file" id="fileInput" accept="image/*" aria-label="Choose an image">
+<p><button id="demoBtn" class="alt">Try the built-in sample image</button></p>
+<div class="err" id="error" role="alert"></div>
+</section>
+<div class="grid">
+<section class="card"><h2>Image</h2><canvas id="preview" width="480" height="320"></canvas>
+<p id="imgInfo" class="empty">No image yet.</p>
+<label for="countRange">Palette size: <strong id="countLabel">6</strong> colors</label>
+<input type="range" id="countRange" min="3" max="12" value="6" style="width:100%">
+</section>
+<section class="card"><h2>Dominant palette</h2>
+<p id="copyMsg" class="ok" role="status"></p>
+<div id="palette"><p class="empty">Extract a palette and the swatches appear here. Click any swatch to copy its HEX.</p></div>
+<p><button id="copyAll">Copy all HEX</button><button id="downloadJson" class="alt">Download palette JSON</button></p>
+<label for="cssOut">CSS variables export</label>
+<textarea id="cssOut" readonly placeholder=":root { --color-1: #…; }"></textarea>
+</section></div></main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
